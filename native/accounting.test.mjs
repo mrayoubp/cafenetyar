@@ -552,3 +552,15 @@ test("concurrent void restores inventory once and leaves the accounting audit in
     1,
   );
 });
+
+test("selected invoice date persists separately from creation for income and expense", async () => {
+  const f = fixture();
+  const occurredAt = Date.now() - 3 * 86400000;
+  for (const direction of ["income","expense"]) {
+    const response = await f.request("/entries",entry({direction,occurredAt}));
+    assert.equal(response.status,200,await response.clone().text());
+    const row = f.sqlite.prepare("SELECT occurred_at,created_at FROM finance_entries WHERE direction=?").get(direction);
+    assert.equal(row.occurred_at,occurredAt);
+    assert.ok(row.created_at > occurredAt);
+  }
+});

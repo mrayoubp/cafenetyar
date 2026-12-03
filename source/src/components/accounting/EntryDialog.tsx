@@ -1,3 +1,5 @@
+import { InvoiceDate } from "./InvoiceDate";
+import { MoneyInput } from "./MoneyInput";
 import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowDownLeft,
@@ -193,6 +195,8 @@ export function EntryDialog({
   onClose: () => void;
   onSubmit: (body: CreateEntry) => Promise<boolean>;
 }) {
+  const [opened] = useState(Date.now);
+  const [invoiceDate,setInvoiceDate]=useState(opened);
   const active = catalog.filter((x) => !x.archived);
   const [direction, setDirection] =
       useState<AccountingDirection>(initialDirection),
@@ -288,6 +292,7 @@ export function EntryDialog({
     }
     const saved = await onSubmit({
       requestId: request.current,
+      occurredAt: invoiceDate,
       title: entryTitle,
       direction,
       category,
@@ -349,7 +354,7 @@ export function EntryDialog({
               </DialogDescription>
             </div>
           </div>
-          <span className="fin-tag neutral fin-draft-tag">پیش‌نویس</span>
+          <InvoiceDate opened={opened} value={invoiceDate} onChange={setInvoiceDate} />
         </DialogHeader>
         <form onSubmit={submit} className="fin-entry-form">
           <div className="fin-entry-layout">
@@ -519,12 +524,12 @@ export function EntryDialog({
                           </button>
                         </div>
                         <div className="fin-line-price">
-                          <input
+                          <MoneyInput
                             aria-label={"قیمت واحد ردیف " + (i + 1)}
                             inputMode="numeric"
                             value={l.price}
-                            onChange={(e) =>
-                              changeLine(l.key, { price: e.target.value })
+                            onValue={(digits) =>
+                              changeLine(l.key, { price: digits })
                             }
                             placeholder="۰"
                           />
@@ -581,11 +586,11 @@ export function EntryDialog({
                           تخفیف کل
                         </label>
                         <div className="fin-discount-input">
-                          <input
+                          <MoneyInput
                             id="finance-discount"
                             inputMode="numeric"
                             value={discount}
-                            onChange={(e) => setDiscount(e.target.value)}
+                            onValue={(digits) => setDiscount(digits)}
                             placeholder="۰"
                           />
                           <small>ریال</small>
@@ -615,11 +620,11 @@ export function EntryDialog({
                     مبلغ {direction === "expense" ? "پرداخت" : "دریافت"}
                   </label>
                   <div>
-                    <input
+                    <MoneyInput
                       id="finance-entry-amount"
                       inputMode="numeric"
                       value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
+                      onValue={(digits) => setAmount(digits)}
                       placeholder="۰"
                     />
                     <span>ریال</span>
@@ -701,7 +706,7 @@ export function EntryDialog({
                       ? "پیش‌نمایش فروش"
                       : "پیش‌نمایش هزینه"}
                   </h3>
-                  <p>{financeDate(Date.now())}</p>
+                  <p>{financeDate(invoiceDate)}</p>
                 </div>
                 <div className="fin-bill-title">{title || "عنوان سند شما"}</div>
                 <div className="fin-bill-lines">

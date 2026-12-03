@@ -1,3 +1,4 @@
+import { MoneyInput } from "./MoneyInput";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import {
   Archive,
@@ -866,23 +867,23 @@ function CatalogEditor({
                 <div className="fin-field-grid">
                   <label className="fin-field">
                     قیمت فروش <small>ریال</small>
-                    <input
+                    <MoneyInput
                       required
                       className="fin-input"
                       inputMode="numeric"
                       value={price}
-                      onChange={(e) => setPrice(e.target.value)}
+                      onValue={(digits) => setPrice(digits)}
                       placeholder="۰"
                     />
                   </label>
                   {kind === "product" && (
                     <label className="fin-field">
                       بهای خرید <small>ریال</small>
-                      <input
+                      <MoneyInput
                         className="fin-input"
                         inputMode="numeric"
                         value={cost}
-                        onChange={(e) => setCost(e.target.value)}
+                        onValue={(digits) => setCost(digits)}
                       />
                     </label>
                   )}

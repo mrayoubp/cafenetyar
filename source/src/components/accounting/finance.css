@@ -3227,3 +3227,8 @@
 }
 .dark :is(.finance-shell,.finance-workspace,.finance-modal),.dark.finance-shell{--fin-bg:#151410;--fin-paper:#24211b;--fin-paper-soft:#2c281e;--fin-ink:#faf5eb;--fin-muted:#c6bba6;--fin-border:#474030;--fin-green:#e8c580;--fin-green-soft:#393224;--fin-lime:#edcd87}
 .dark .fin-hero{background:linear-gradient(125deg,#201e19,#3b3120);color:#fff8e9}
+.fin-entry-dialog .fin-dialog-header{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-inline-end:44px}
+.fin-date-picker{margin-inline-start:auto;max-width:100%;font-size:12px;color:var(--fin-ink)}
+.fin-date-picker summary{cursor:pointer;background:var(--fin-paper-soft);border:1px solid var(--fin-border);border-radius:10px;padding:8px}
+.fin-date-picker>div{display:flex;gap:4px;padding-top:5px}.fin-date-picker select{background:var(--fin-paper);color:var(--fin-ink);border:1px solid var(--fin-border);border-radius:6px;padding:4px}
+.fin-invoice-header>p{margin-inline-start:auto;text-align:left}.fin-receipt-date{display:block;color:var(--fin-ink);margin-bottom:4px}

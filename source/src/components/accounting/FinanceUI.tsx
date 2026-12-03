@@ -203,12 +203,13 @@ export function EntryPreview({
               </div>
             </div>
             <DialogDescription>
+              <strong className="fin-receipt-date">{financeDate(item.occurredAt)}</strong>
               شناسهٔ سند: <b dir="ltr">{shortDocumentId(item.id)}</b>
             </DialogDescription>
           </DialogHeader>
           <div className="fin-invoice-meta">
             <span>
-              تاریخ ثبت
+              تاریخ فاکتور
               <strong>
                 {financeDate(item.occurredAt)} · {financeTime(item.occurredAt)}
               </strong>

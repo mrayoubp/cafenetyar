@@ -65,6 +65,7 @@ export type AccountingData = {
   isOwner: boolean;
 };
 export type CreateEntry = {
+  occurredAt?: number;
   requestId: string;
   title: string;
   amountToman: number;
