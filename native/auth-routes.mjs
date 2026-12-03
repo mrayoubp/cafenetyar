@@ -160,13 +160,20 @@ export async function provisionAccount(request, env, body, actor, audit) {
     return json(
       await all(
         db,
-        "SELECT s.*,EXISTS(SELECT 1 FROM accounts a JOIN account_credentials c ON c.user_id=a.id WHERE a.phone=s.phone) AS password_ready FROM site_logins s ORDER BY s.created_at DESC",
+        "SELECT s.*,(SELECT a.subscription_end FROM accounts a WHERE a.phone=s.phone) AS subscription_end,EXISTS(SELECT 1 FROM accounts a JOIN account_credentials c ON c.user_id=a.id WHERE a.phone=s.phone) AS password_ready FROM site_logins s ORDER BY s.created_at DESC",
       ),
     );
   if (request.method !== "POST") fail("روش درخواست مجاز نیست.", 405);
   if (body.id) {
     const s = await one(db, "SELECT * FROM site_logins WHERE id=?", body.id);
     if (!s) fail("حساب پیدا نشد.", 404);
+    if (["activate","close"].includes(body.subscription)) {
+      const account = await one(db,"SELECT id,role FROM accounts WHERE phone=?",s.phone);
+      if (account?.role !== "customer") fail("حساب مشتری لازم است.",400);
+      const end = body.subscription === "activate" ? new Date(Date.now()+30*86400000).toISOString().slice(0,10) : "1970-01-01";
+      await db.batch([query(db,"UPDATE accounts SET subscription_end=? WHERE id=?",end,account.id),audit(actor,"subscription."+body.subscription,account.id,{end})]);
+      return json({ok:true});
+    }
     if (typeof body.active !== "boolean") fail("وضعیت حساب معتبر نیست.");
     const u = await one(
       db,

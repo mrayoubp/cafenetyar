@@ -136,7 +136,7 @@ export default {async fetch(request,env){try{
    const kind=body.kind,title=clean(body.title),text=clean(body.body,20000),link=clean(body.url,2000);if(!['news','service','page','plan','site','article'].includes(kind)||!title)fail('عنوان و نوع محتوا لازم است.');
    if(link&&!validUrl(link))fail('لینک باید با https:// شروع شود.');
    const priorMeta=typeof before?.meta==='string'?JSON.parse(before.meta):before?.meta||{};
-   const meta={...priorMeta};for(const key of ['category','summary','sourceTitle','sourceUrl','sourceDate','type'])if(body.meta&&Object.hasOwn(body.meta,key))meta[key]=clean(body.meta[key],key==='summary'?500:2000);
+   const meta={...priorMeta};if(typeof body.meta?.pinned==="boolean")meta.pinned=body.meta.pinned;for(const key of ['category','summary','sourceTitle','sourceUrl','sourceDate','type'])if(body.meta&&Object.hasOwn(body.meta,key))meta[key]=clean(body.meta[key],key==='summary'?500:2000);
    if(meta.sourceUrl&&!validUrl(meta.sourceUrl))fail('نشانی منبع باید HTTPS باشد.');
    if(meta.sourceDate&&!/^\d{4}-\d{2}-\d{2}$/.test(meta.sourceDate))fail('تاریخ منبع معتبر نیست.');
    if(['article','news'].includes(kind))meta.preparedAt=new Date().toISOString().slice(0,10);

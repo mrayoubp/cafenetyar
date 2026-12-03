@@ -334,10 +334,10 @@ export default function Dashboard() {
                   <Newspaper className="size-5" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-extrabold">اطلاعیه‌ها و اخبار</h2>
+                  <h2 className="text-sm font-extrabold">سه خبر مهم دفتر</h2>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
                     {newsItems.length
-                      ? "آخرین مطالب منتشرشده در مرکز خبر"
+                      ? "خبرهای انتخاب مدیر و تازه‌ترین مطالب"
                       : "هنوز خبری منتشر نشده است"}
                   </p>
                 </div>

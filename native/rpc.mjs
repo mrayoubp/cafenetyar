@@ -35,6 +35,7 @@ function access(c, permission, owner = false) {
   if (
     !c?.cafe ||
     c.isBlocked ||
+    c.subscriptionActive === false ||
     !c.membershipActive ||
     c.cafe.status !== "active" ||
     (owner && !c.isOwner) ||

@@ -19,6 +19,7 @@ const HelpCenter = lazy(() => import("./pages/HelpCenter.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
+const Customers = lazy(() => import("./pages/Customers"));
 const Accounting = lazy(() => import("./pages/Accounting.tsx"));
 const News = lazy(() => import("./pages/News.tsx"));
 const NewsDetail = lazy(() => import("./pages/NewsDetail.tsx"));
@@ -156,6 +157,7 @@ createRoot(document.getElementById("root")!).render(
                     </RequireAuth>
                   }
                 />
+                <Route path="/dashboard/customers" element={<RequireAuth><RequireCafe permission={PERMISSIONS.ACCOUNTING_VIEW}><Customers /></RequireCafe></RequireAuth>} />
                 <Route
                   path="/dashboard/accounting"
                   element={

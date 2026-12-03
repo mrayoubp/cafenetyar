@@ -27,6 +27,7 @@ export const BACKUP_TABLES = [
   "agent_conversations",
   "agent_messages",
   "import_records",
+  "customers",
 ];
 export async function exportBackup(db) {
   const tables = {};

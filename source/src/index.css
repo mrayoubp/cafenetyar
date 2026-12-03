@@ -364,3 +364,6 @@
   background-image: linear-gradient(135deg, var(--clay-primary-a), var(--clay-primary-b));
   color: var(--clay-primary-fg);
 }
+
+:root:not(.dark){--background:#fff}
+.dark{--background:#141310;--foreground:#faf5eb;--card:#211f1a;--popover:#26231e;--primary:#edc677;--primary-foreground:#211b10;--muted:#2d2921;--muted-foreground:#cabb9e;--border:#484030;--input:#484030;--clay-surface:#24211b;--clay-surface-2:#1d1b16;--clay-chip:#302b20;--clay-border:#494130;--clay-primary-a:#eed08c;--clay-primary-b:#c7a050;--clay-primary-fg:#211a0d;--sidebar:#1b1915;--sidebar-foreground:#faf4e5;--sidebar-primary:#edc677;--page-glow-1:#ad82331c;--page-glow-2:#83631e10;--page-glow-3:transparent;--chart-1:#edc677;--ring:#edc677}

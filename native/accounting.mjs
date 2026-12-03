@@ -121,6 +121,25 @@ export async function handleAccounting(
     if(c.isGuest||c.isBlocked||c.membershipActive===false||c.cafe.status!=="active"||!c.permissions?.includes("accounting.view"))fail("مجوز حسابداری یا فضای کاری فعال لازم است.",403);
     const cafe = c.cafe.id,
       path = new URL(request.url).pathname;
+    if (c.subscriptionActive === false) fail("اشتراک دفتر فعال نیست.",403);
+    if (path === "/api/accounting/customers") {
+      const canWrite = c.permissions.includes("transactions.write");
+      if (request.method === "GET") return json({canWrite, rows: await all(db,"SELECT id,phone,work,national_id,notes FROM customers WHERE cafe_id=? ORDER BY updated_at DESC,id",cafe)});
+      if (!canWrite) fail("اجازهٔ تغییر پرونده مشتری را ندارید.",403);
+      const id = body.id ? text(body.id,"شناسه",64) : crypto.randomUUID();
+      if (body.id && !await one(db,"SELECT id FROM customers WHERE cafe_id=? AND id=?",cafe,id)) fail("مشتری پیدا نشد.",404);
+      if (body.remove === true && body.id) {
+        await stmt(db,"DELETE FROM customers WHERE cafe_id=? AND id=?",cafe,id).run();
+      } else {
+        const digits = s => s.replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776)).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632));
+        const phone=digits(text(body.phone,"شماره",11)), national=digits(text(body.national_id ?? "","کد ملی",10,0));
+        if (!/^0[0-9]{10}$/.test(phone) || (national && !/^[0-9]{10}$/.test(national))) fail("شماره باید ۱۱ رقم و کد ملی اختیاری ۱۰ رقم باشد.");
+        const work=text(body.work,"شرح کار",200), notes=text(body.notes ?? "","توضیحات",2000,0);
+        if (body.id) await stmt(db,"UPDATE customers SET phone=?,work=?,national_id=?,notes=?,updated_at=? WHERE id=? AND cafe_id=?",phone,work,national,notes,Date.now(),id,cafe).run();
+        else await stmt(db,"INSERT INTO customers VALUES(?,?,?,?,?,?,?)",id,cafe,phone,work,national,notes,Date.now()).run();
+      }
+      return json({id});
+    }
     if (request.method === "GET" && path === "/api/accounting") {
       const [rows, catalog, movements, lines] = await Promise.all([
         all(

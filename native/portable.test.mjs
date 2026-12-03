@@ -846,3 +846,21 @@ test("a fresh Linux instance creates a private installer token that is never ser
 test('management and installation inline scripts parse successfully after packaging',async()=>{
  const {Script}=await import('node:vm');const {html}=await import('./ui.mjs'),{installHtml}=await import('./install.mjs');for(const [name,text] of [['manage',html],['install',installHtml]]){const scripts=[...text.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.ok(scripts.length>0);for(const item of scripts)new Script(item[1],{filename:name+'.js'});}
 });
+
+test("customer files stay within their office and subscriptions can be closed and reopened independently", async t => {
+  const f = await fixture(t), a = await f.customer(), b = await f.customer(2);
+  const route = "accounting/customers";
+  const record = {phone:"۰۹۱۲۳۴۵۶۷۸۹",work:"ثبت‌نام",notes:"",national_id:""};
+  const created = await f.request(route, record, a.cookie);
+  assert.equal(created.status,200,await created.clone().text());
+  const {id} = await created.json();
+  assert.equal((await f.request(route,{...record,id},b.cookie)).status,404);
+  assert.equal((await (await f.request(route,undefined,b.cookie)).json()).rows.length,0);
+  assert.equal((await f.request(route,{...record,id,notes:"تکمیل شد"},a.cookie)).status,200);
+  assert.equal((await f.request("site-accounts",{id:a.id,subscription:"close"},b.cookie)).status,403);
+  for(const [subscription,expected] of [["close",403],["activate",200]]){
+    assert.equal((await f.request("site-accounts",{id:a.id,subscription},f.owner)).status,200);
+    assert.equal((await f.request(route,undefined,a.cookie)).status,expected);
+  }
+  assert.equal((await f.request(route,{id,remove:true},a.cookie)).status,200);
+});

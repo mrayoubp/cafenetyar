@@ -214,6 +214,10 @@ export function RequireCafe({
           ? !context.hasAdvancedReports
           : false);
 
+  if (context.cafe && !context.isGuest && !context.isSiteAdmin && context.subscriptionActive === false && !["/dashboard/subscription","/dashboard/support","/dashboard/account"].includes(location.pathname)) {
+    return <CenteredCard icon={<Lock className="size-6" />} title="اشتراک دفتر فعال نیست" description="برای فعال‌سازی یا تمدید، به بخش اشتراک بروید."><Button asChild><Link to="/dashboard/subscription">مشاهدهٔ اشتراک</Link></Button></CenteredCard>;
+  }
+
   if (planFeature && planDenied) {
     return (
       <CenteredCard

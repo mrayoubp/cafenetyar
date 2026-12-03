@@ -3225,3 +3225,5 @@
 .fin-product-card-stock > .fin-stock-meter {
   flex-basis: 100%;
 }
+.dark :is(.finance-shell,.finance-workspace,.finance-modal),.dark.finance-shell{--fin-bg:#151410;--fin-paper:#24211b;--fin-paper-soft:#2c281e;--fin-ink:#faf5eb;--fin-muted:#c6bba6;--fin-border:#474030;--fin-green:#e8c580;--fin-green-soft:#393224;--fin-lime:#edcd87}
+.dark .fin-hero{background:linear-gradient(125deg,#201e19,#3b3120);color:#fff8e9}

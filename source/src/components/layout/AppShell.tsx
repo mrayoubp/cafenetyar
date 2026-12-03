@@ -51,6 +51,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 
 export type SectionKey =
+  | "customers"
   | "overview"
   | "accounting"
   | "news"
@@ -81,6 +82,7 @@ const WORKSPACE_NAV: NavItem[] = [
     icon: LayoutDashboard,
     permission: PERMISSIONS.DASHBOARD_VIEW,
   },
+  { key:"customers", label:"مشتری‌ها", href:"/dashboard/customers", icon:Users, permission:PERMISSIONS.ACCOUNTING_VIEW },
   {
     key: "accounting",
     label: "حسابداری هوشمند",
@@ -155,6 +157,7 @@ const MANAGEMENT_NAV: NavItem[] = [
 ];
 
 const SECTION_TITLES: Record<SectionKey, { title: string; eyebrow: string }> = {
+  customers: {title:"مشتری‌ها",eyebrow:"دفتر مشتریان کافی‌نت"},
   overview: { title: "نمای کلی", eyebrow: "پنل مدیریت کافی‌نت" },
   accounting: {
     title: "حسابداری و انبار",
